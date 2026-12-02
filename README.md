@@ -79,7 +79,12 @@ The environment starts with a ready-to-use dataset:
   enabled), Médiathèque, Agenda Partagé, Formulaires en ligne, Boîte à Idées, Vote, Enquête and
   Blog;
 * the space Espace Silverpeas with an application Documentation (`kmelia6`) and the sub-spaces
-  Espace Projets > Tartempion (Documentation, Blog, Agenda and Contacts).
+  Espace Projets > Tartempion (Documentation, Blog, Agenda and Contacts);
+* the space Classification PdC with applications whose contributions are classified on the PdC
+  (`usePdc` enabled): Documentation (`kmelia15`), Actualités (`quickinfo16`), Blog (`blog17`),
+  Questions-Réponses (`questionReply18`), Enquêtes (`survey19`) and Lettre d'information
+  (`infoLetter20`). The groups Publieurs, Rédacteurs and Lecteurs are respectively publishers,
+  writers and readers of the space.
 
 It is made up of:
 
