@@ -156,6 +156,7 @@ In case of failure, the screenshot, the video and the Playwright trace of the te
 | `tests/smoke/navigation.spec.ts`             | home page, opening an application of a space, sign out |
 | `tests/smoke/search.spec.ts`                 | search of a publication of the dataset                 |
 | `tests/apps/kmelia/publication.spec.ts`      | publication with an attachment consulted by a reader, draft not visible by the readers, search of a new publication, notification of a user by email |
+| `tests/apps/kmelia/publication-api.spec.ts`  | publication web service of Kmelia: creation of a publication by a writer (its creator is the writer whatever the given one) and not by a reader, update of the header of a publication by its author, by a writer with and without co-writing, and not by a reader |
 | `tests/apps/kmelia/attachments.spec.ts`      | files attached to a publication: addition, consultation by a reader, modification, reservation and release (keeping or abandoning the modifications), reordering, deletion |
 | `tests/apps/almanach/attachments.spec.ts`    | files attached to an event of a shared calendar and of a personal calendar: addition, reservation and release, modification, reordering, deletion, consultation by a reader |
 
@@ -203,7 +204,9 @@ test. See [tests/bugs/README.md](tests/bugs/README.md) for the workflow and a te
     in with the corresponding role, each in its own browser context;
   * `accounts` gives the users playing each role in the test;
   * `uniqueName` and `uniqueWord` give names unique to the test for the data it creates;
-  * `mailpit` checks the emails sent by Silverpeas.
+  * `mailpit` checks the emails sent by Silverpeas;
+  * `restClient(role)` gives a client of the REST API authenticated by HTTP Basic as the user
+    playing the role, as an external application does.
 * Encapsulate the interactions with a Silverpeas page into a page object in `support/pages/`
   (`LoginPage`, `PortalPage`, `KmeliaPage`, `PublicationPage`, ...).
 * A test must not depend on another one nor on the order of execution: it creates its own data
