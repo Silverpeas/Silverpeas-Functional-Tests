@@ -6587,6 +6587,12 @@ COPY public.sb_contentmanager_instance (instanceid, componentid, containertype, 
 9	pollingStation12	containerPDC	pollingStation
 10	survey13	containerPDC	survey
 11	blog14	containerPDC	blog
+12	kmelia15	containerPDC	kmelia
+13	quickinfo16	containerPDC	quickinfo
+14	blog17	containerPDC	blog
+15	questionReply18	containerPDC	questionReply
+16	survey19	containerPDC	survey
+17	infoLetter20	containerPDC	infoLetter
 \.
 
 
@@ -6789,6 +6795,11 @@ COPY public.sb_node_node (nodeid, nodename, nodedescription, nodecreationdate, n
 0	Accueil Catégories	Racine Catégories	2020/12/08	2002	/	1	-1	\N	Visible	blog14	default	1	fr	-1
 1	Accueil Archives	Racine Archives	2020/12/08	2002	/	1	-1	\N	Visible	blog14	default	1	fr	-1
 14	Photographie		2020/12/08	0	0/	1	0	\N	\N	blog14	default	1	fr	-1
+0	Accueil Catégories	Racine Catégories	2026/12/02	0	/	1	-1	\N	Visible	blog17	default	1	fr	-1
+1	Accueil Archives	Racine Archives	2026/12/02	0	/	1	-1	\N	Visible	blog17	default	1	fr	-1
+0	Accueil	La Racine	2026/12/02	0	/	1	-1	\N	Visible	kmelia15	default	1	fr	-1
+1	Corbeille	Vous trouvez ici les publications que vous avez supprimé	2026/12/02	0	/0/	2	0	\N	Invisible	kmelia15	default	1	fr	-1
+2	Déclassées	Vos publications inaccessibles se retrouvent ici	2026/12/02	0	/0/	2	0	\N	Invisible	kmelia15	default	2	fr	-1
 \.
 
 
@@ -7878,6 +7889,7 @@ COPY public.sc_il_extsus (letter, email, instanceid) FROM stdin;
 --
 
 COPY public.sc_il_letter (id, name, description, periode, instanceid) FROM stdin;
+1	Lettre d'information			infoLetter20
 \.
 
 
@@ -8265,6 +8277,12 @@ COPY public.st_componentinstance (id, spaceid, name, componentname, description,
 12	1	Vote	pollingStation		0	6	1607361492848	1607418970386	\N	\N	0	\N	0	0	fr	0
 13	1	Enquête	survey		0	7	1607361518548	1607419913313	\N	\N	0	\N	0	0	fr	0
 1	1	Documentation	kmelia		0	0	1600099684373	1607531297072	\N	\N	2002	\N	0	0	fr	0
+15	5	Documentation	kmelia		0	0	1796227820098	\N	\N	\N	\N	\N	0	0	fr	0
+16	5	Actualités	quickinfo		0	1	1796227874875	\N	\N	\N	\N	\N	0	0	fr	0
+17	5	Blog	blog		0	2	1796227888057	\N	\N	\N	\N	\N	0	0	fr	0
+18	5	Questions-Réponses	questionReply		0	3	1796227901207	\N	\N	\N	\N	\N	0	0	fr	0
+19	5	Enquêtes	survey		0	4	1796227914390	\N	\N	\N	\N	\N	0	0	fr	0
+20	5	Lettre d'information	infoLetter		0	5	1796227927572	\N	\N	\N	\N	\N	0	0	fr	0
 \.
 
 
@@ -10623,6 +10641,77 @@ COPY public.st_instance_data (id, componentid, name, label, value) FROM stdin;
 26	1	tabAttachments	Fichiers joints	yes
 27	1	attachmentsInPubList	Listing	no
 28	1	openSingleAttachment	Ouverture directe	no
+207	15	isTree	Arborescence	0
+208	15	delegatedTopicManagement	Gestion déléguée	no
+209	15	rightsOnTopics	Droits spécifiques	no
+210	15	appManagersForcedAsFolderManagers	Gestionnaires de dossier forcés	no
+211	15	wysiwygOnTopics	Description riche	no
+212	15	displayNB	Nombre de publications	yes
+213	15	nbPubliOnRoot	Nb dernières publi	0
+214	15	nbPubliPerPage	Nombre par page	
+215	15	publicationSort	Ordre d'affichage	2
+216	15	draft	Mode brouillon	yes
+217	15	codification	Codification unique	no
+218	15	useAuthor	Champ Auteur	no
+219	15	useReminder	Rappel	no
+220	15	tabContent	Contenu	yes
+221	15	tabSeeAlso	Voir Aussi	yes
+222	15	tabAccessPaths	Emplacements multiples	yes
+223	15	tabReadersList	Contrôles de lecture	yes
+224	15	tabComments	Commentaires	yes
+225	15	tabLastVisitors	Derniers visiteurs	yes
+226	15	notifications	Notifications	yes
+227	15	publicationRating	Notes	no
+228	15	targetValidation	Mode de validation	0
+229	15	publicationAlwaysVisible	Publication toujours visible	no
+230	15	coWriting	Co-rédaction	no
+231	15	suppressionOnlyForAdmin	Suppression restreinte	no
+232	15	XmlFormForPublis	Formulaire complémentaire	
+233	15	tabAttachments	Fichiers joints	yes
+234	15	attachmentsInPubList	Listing	no
+235	15	openSingleAttachment	Ouverture directe	no
+236	15	authorizedFileExtension	Extension(s) autorisée(s)	
+237	15	forbiddenFileExtension	Extension(s) interdite(s)	
+238	15	massiveDragAndDrop	Glisser / Déposer	yes
+239	15	importFiles	Importation	0
+240	15	nbDayForReservation	Gestion des retards	60
+241	15	XmlFormForFiles	Formulaire complémentaire	
+242	15	versionControl	Suivi de versions	no
+243	15	hideAllVersionsLink	Dernière version publique	no
+244	15	publicFiles	Banque de fichiers	no
+245	15	useFolderSharing	Dossiers	0
+246	15	usePublicationSharing	Publications	0
+247	15	useFileSharing	Fichiers	0
+248	15	usePdc	Classification PDC	yes
+249	15	axisIdGlossary	Lexique	
+250	15	searchOnTopics	Recherche locale	no
+251	15	privateSearch	Exclu de la recherche générale	no
+252	15	thumbnailMandatory	Vignette obligatoire	no
+253	15	thumbnailWidthSize	Largeur de la vignette	
+254	15	thumbnailHeightSize	Hauteur de la vignette	
+255	15	exportApplication	Exportation de l'application	0
+256	15	exportTopic	Exportation de dossiers	0
+257	15	exportPublication	Exportation de publications	0
+258	16	usePdc	Classification PDC	yes
+259	16	comments	Commentaires	no
+260	16	delegatedNews	Actualités déléguées	no
+261	16	broadcasting	Diffusion annexe	none
+262	16	userview	Vue des lecteurs	mosaic
+263	16	thumbnailMandatory	Visuel obligatoire	no
+264	16	thumbnailWidthSize	Largeur de recadrage	
+265	16	thumbnailHeightSize	Hauteur de recadrage	
+266	17	rss	Flux RSS	no
+267	17	usePdc	Classification PDC	yes
+268	17	draftVisible	Brouillon visible	no
+269	17	comments	Commentaires	yes
+270	18	usePdc	Classification PDC	yes
+271	18	privateRepliesUsed	Réponses privées	no
+272	18	sortable	Ordre alphabétique des questions	no
+273	19	usePdc	Classification PDC	yes
+274	19	useAnonymousMode	Mode anonyme	no
+275	19	displayComments	Afficher les commentaires	0
+276	20	usePdc	Classification PDC	yes
+277	20	sendNewsletter	Abonnés internes	0
 \.
 
 
@@ -11063,6 +11152,7 @@ COPY public.st_space (id, domainfatherid, name, description, createdby, firstpag
 2	\N	Espace Silverpeas		0	0		1	1600331441468	1604076996620	\N	\N	0	\N	fr	0	\N	1	\N
 3	2	Espace Projets		0	0		0	1605197683465	1605197707194	\N	\N	0	\N	fr	0	\N	1	\N
 4	3	Tartempion		0	0		0	1605197724696	\N	\N	\N	\N	\N	fr	0	\N	1	\N
+5	\N	Classification PdC	Applications classant leurs contributions sur le plan de classement (PdC)	0	0		2	1796227567270	1796227756475	\N	\N	0	\N	fr	0	\N	1	\N
 \.
 
 
@@ -11100,6 +11190,9 @@ COPY public.st_spaceuserrole (id, spaceid, name, rolename, description, isinheri
 16	4		publisher		1
 17	4		writer		1
 18	4		reader		1
+19	5		publisher		0
+20	5		writer		0
+21	5		reader		0
 \.
 
 
@@ -11111,6 +11204,9 @@ COPY public.st_spaceuserrole_group_rel (spaceuserroleid, groupid) FROM stdin;
 3	1
 4	3
 5	2
+19	1
+20	3
+21	2
 \.
 
 
@@ -13252,6 +13348,21 @@ COPY public.st_userrole (id, instanceid, name, rolename, description, isinherite
 45	14		admin		1	\N	\N
 46	14		publisher		1	\N	\N
 47	14		user		1	\N	\N
+48	15		publisher		1	\N	\N
+49	15		writer		1	\N	\N
+50	15		user		1	\N	\N
+51	16		publisher		1	\N	\N
+52	16		user		1	\N	\N
+53	17		publisher		1	\N	\N
+54	17		user		1	\N	\N
+55	18		publisher		1	\N	\N
+56	18		writer		1	\N	\N
+57	18		user		1	\N	\N
+58	19		publisher		1	\N	\N
+59	19		userMultiple		1	\N	\N
+60	19		user		1	\N	\N
+61	20		publisher		1	\N	\N
+62	20		user		1	\N	\N
 \.
 
 
@@ -13284,6 +13395,24 @@ COPY public.st_userrole_group_rel (userroleid, groupid) FROM stdin;
 46	1
 46	3
 47	2
+48	1
+49	3
+50	2
+51	1
+51	3
+52	2
+53	1
+53	3
+54	2
+55	3
+56	1
+57	2
+58	1
+59	3
+60	2
+61	1
+61	3
+62	2
 \.
 
 
@@ -13401,14 +13530,15 @@ COPY public.uniqueid (maxid, tablename) FROM stdin;
 5	sb_questioncontainer_comment
 1	sb_notation_notation
 3	st_spacei18n
-4	st_space
-14	st_componentinstance
-18	st_spaceuserrole
-206	st_instance_data
-11	sb_contentmanager_instance
-47	st_userrole
+5	st_space
+20	st_componentinstance
+21	st_spaceuserrole
+277	st_instance_data
+17	sb_contentmanager_instance
+62	st_userrole
 13	sb_publication_publi
 16	sb_contentmanager_content
+1	sc_il_letter
 \.
 
 
