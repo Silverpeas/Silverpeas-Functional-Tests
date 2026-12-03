@@ -156,6 +156,8 @@ In case of failure, the screenshot, the video and the Playwright trace of the te
 | `tests/smoke/navigation.spec.ts`             | home page, opening an application of a space, sign out |
 | `tests/smoke/search.spec.ts`                 | search of a publication of the dataset                 |
 | `tests/apps/kmelia/publication.spec.ts`      | publication with an attachment consulted by a reader, draft not visible by the readers, search of a new publication, notification of a user by email |
+| `tests/apps/kmelia/attachments.spec.ts`      | files attached to a publication: addition, consultation by a reader, modification, reservation and release (keeping or abandoning the modifications), reordering, deletion |
+| `tests/apps/almanach/attachments.spec.ts`    | files attached to an event of a shared calendar and of a personal calendar: addition, reservation and release, modification, reordering, deletion, consultation by a reader |
 
 ## Continuous integration
 
