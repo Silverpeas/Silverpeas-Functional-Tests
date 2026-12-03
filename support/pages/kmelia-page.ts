@@ -13,6 +13,9 @@ export interface NewPublication {
   attachments?: FileToAttach[];
 }
 
+/** The pages on which the help about the folders management is already handled. */
+const pagesWithFoldersHelpHandled = new WeakSet<Page>();
+
 /**
  * A Kmelia application (Documentation/GED), accessed directly by its router (Rkmelia) outside the
  * portal frame.
@@ -25,7 +28,24 @@ export class KmeliaPage {
   }
 
   async goto(): Promise<void> {
+    await this.closeFoldersHelpWhenDisplayed();
     await this.page.goto(`/silverpeas/Rkmelia/${this.instanceId}/Main`);
+  }
+
+  /**
+   * The help about the folders management is displayed in a dialog to the managers of folders when
+   * they open the application: it is closed whenever it gets in the way, asking to be reminded of
+   * it so that the preferences of the user are left unchanged.
+   */
+  private async closeFoldersHelpWhenDisplayed(): Promise<void> {
+    if (pagesWithFoldersHelpHandled.has(this.page)) {
+      return;
+    }
+    pagesWithFoldersHelpHandled.add(this.page);
+    const help = this.page.locator('.ui-dialog').filter({ hasText: 'AIDE - Gestion des dossiers' });
+    await this.page.addLocatorHandler(help, async () => {
+      await help.getByRole('button', { name: 'Me le rappeler' }).click();
+    });
   }
 
   /** The link of the publication with the given name in the list of the current folder. */
@@ -60,6 +80,122 @@ export class KmeliaPage {
     const publicationPage = new PublicationPage(this.page, this.page, publicationId);
     await expect(publicationPage.title).toHaveText(publication.name);
     return publicationPage;
+  }
+
+  /**
+   * Opens the folder with the given identifier ('0' for the root folder), as when the application
+   * goes back to a folder: it becomes the current folder of the user and its publications are
+   * listed.
+   */
+  async openFolder(folderId: string): Promise<void> {
+    await this.closeFoldersHelpWhenDisplayed();
+    const publicationsListed = this.page.waitForResponse(r =>
+      r.url().includes('/RAjaxPublicationsListServlet') && r.url().includes(`Id=${folderId}&`));
+    await this.page.goto(`/silverpeas/Rkmelia/${this.instanceId}/GoToTopic?Id=${folderId}`);
+    await publicationsListed;
+  }
+
+  /** Selects, by its check box, the publication with the given identifier in the current folder. */
+  async selectPublication(publicationId: string): Promise<void> {
+    const checkBox = this.page.locator(`input[name=C1][value="${publicationId}-${this.instanceId}"]`);
+    // the check box of a publication is displayed when the mouse is over the publication
+    await this.page.locator('#pubList li').filter({ has: checkBox }).hover();
+    await checkBox.check();
+  }
+
+  /**
+   * Copies into the clipboard the selected publications of the current folder, as with the
+   * operation "Copier" of the publications list.
+   * @return the answer of Silverpeas: "ok" or the reason of the refusal.
+   */
+  copySelectedPublications(): Promise<string> {
+    return this.ajaxAction('CopyPublications', () =>
+      this.page.evaluate(() => (window as any).copyPublications()));
+  }
+
+  /**
+   * Cuts into the clipboard the selected publications of the current folder, as with the operation
+   * "Couper" of the publications list.
+   * @return the answer of Silverpeas: "ok" or the reason of the refusal.
+   */
+  cutSelectedPublications(): Promise<string> {
+    return this.ajaxAction('CutPublications', () =>
+      this.page.evaluate(() => (window as any).cutPublications()));
+  }
+
+  /**
+   * Copies into the clipboard the folder with the given identifier, as with the operation
+   * "Copier" of the contextual menu of a folder in the tree view.
+   */
+  async copyFolder(folderId: string): Promise<void> {
+    const response = await this.page.request.get(
+      `/silverpeas/Rkmelia/${this.instanceId}/copy?Object=Node&Id=${folderId}`);
+    expect(response.ok()).toBeTruthy();
+  }
+
+  /**
+   * Cuts into the clipboard the folder with the given identifier, as with the operation "Couper"
+   * of the contextual menu of a folder in the tree view.
+   */
+  async cutFolder(folderId: string): Promise<void> {
+    const response = await this.page.request.get(
+      `/silverpeas/Rkmelia/${this.instanceId}/cut?Object=Node&Id=${folderId}`);
+    expect(response.ok()).toBeTruthy();
+  }
+
+  /**
+   * Pastes the content of the clipboard into the folder with the given identifier, as with the
+   * operation "Coller" (without any option to set: no draft state nor validator asked).
+   * @return the answer of Silverpeas: "ok" or the reason of the refusal.
+   */
+  async pasteInto(folderId: string): Promise<string> {
+    await this.openFolder(folderId);
+    const answer = await this.ajaxAction('Paste', () =>
+      this.page.evaluate(id => (window as any).sendPasteAction(id), folderId));
+    if (answer === 'ok') {
+      // once pasted, the folder is displayed again by submitting a form to GoToTopic
+      await this.page.waitForURL(/\/GoToTopic$/);
+    }
+    return answer;
+  }
+
+  /**
+   * Moves the publication with the given identifier from a folder to another one, as when it is
+   * dragged from the list of the publications of the source folder and dropped on the target folder
+   * in the tree view.
+   * @return the answer of Silverpeas: "ok" or the reason of the refusal.
+   */
+  movePublication(publicationId: string, sourceFolderId: string,
+                  targetFolderId: string): Promise<string> {
+    return this.ajaxAction('MovePublication', () =>
+      this.page.evaluate(params => (window as any).sendMovePublication(params),
+        { pubId: publicationId, sourceId: sourceFolderId, targetId: targetFolderId }));
+  }
+
+  /**
+   * Performs the given operation of the user interface and gets the answer of the Kmelia AJAX
+   * servlet to the given action. The answer is caught when it is received, as the page can be
+   * reloaded as soon as the operation is done.
+   */
+  private async ajaxAction(action: string, operation: () => Promise<unknown>): Promise<string> {
+    let answer: string | undefined;
+    const servlet = '**/KmeliaAJAXServlet';
+    await this.page.route(servlet, async route => {
+      if (route.request().method() !== 'POST' || !(route.request().postData() ?? '').includes(action)) {
+        await route.continue();
+        return;
+      }
+      const response = await route.fetch();
+      answer = (await response.text()).trim();
+      await route.fulfill({ response });
+    });
+    try {
+      await operation();
+      await expect.poll(() => answer).toBeDefined();
+    } finally {
+      await this.page.unroute(servlet);
+    }
+    return answer!;
   }
 }
 

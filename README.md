@@ -158,6 +158,7 @@ In case of failure, the screenshot, the video and the Playwright trace of the te
 | `tests/apps/kmelia/publication.spec.ts`      | publication with an attachment consulted by a reader, draft not visible by the readers, search of a new publication, notification of a user by email |
 | `tests/apps/kmelia/publication-api.spec.ts`  | publication web service of Kmelia: creation of a publication by a writer (its creator is the writer whatever the given one) and not by a reader, update of the header of a publication by its author, by a writer with and without co-writing, and not by a reader |
 | `tests/apps/kmelia/attachments.spec.ts`      | files attached to a publication: addition, consultation by a reader, modification, reservation and release (keeping or abandoning the modifications), reordering, deletion |
+| `tests/apps/kmelia/move-and-clipboard.spec.ts` | move of a publication into another folder by a drag and drop (by a publisher, by a writer for their own publication), cut/copy and paste of publications and of folders with their publications, move of a publication into another Kmelia instance through the clipboard |
 | `tests/apps/almanach/attachments.spec.ts`    | files attached to an event of a shared calendar and of a personal calendar: addition, reservation and release, modification, reordering, deletion, consultation by a reader |
 
 ## Continuous integration
