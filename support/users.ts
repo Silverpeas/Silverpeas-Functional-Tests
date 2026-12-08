@@ -55,6 +55,18 @@ const pools: Record<Role, TestUser[]> = {
   user: ['jdoo3', 'jdoo4', 'jdoo5', 'jdoo6', 'jdoo7'].map(snowpeasUser),
 };
 
+/**
+ * Users of the domain Silverpeas whose password is changed by the tests of the password change.
+ * They belong to no pool, so that the change of their password doesn't disturb the other tests;
+ * each test gives them back their password at the end.
+ */
+export const usersChangingTheirPassword = {
+  /** changes its password from its profile */
+  fromProfile: silverpeasUser('rcasteval', 'Rémi', 'Casteval'),
+  /** resets its forgotten password from the login page */
+  byReset: silverpeasUser('ijaumet', 'Inès', 'Jaumet'),
+};
+
 /** The administrator of the platform. */
 export const admin: TestUser = pools.admin[0];
 

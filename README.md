@@ -131,6 +131,11 @@ user is never signed in by two tests at the same time (see `support/users.ts`):
 
 Hence, at most 5 workers can be used (3 by default, 2 on a CI server).
 
+The tests of the password change use their own users, in no pool, so that the change of their
+password doesn't disturb the other tests: `rcasteval` (change from the profile) and `ijaumet` (reset
+of a forgotten password), both of the domain Silverpeas. Each test gives them back their password
+at the end, whatever its result.
+
 ## Running the tests
 
 ```shell
@@ -155,6 +160,7 @@ In case of failure, the screenshot, the video and the Playwright trace of the te
 | `tests/smoke/authentication.spec.ts`         | sign in, wrong password, anonymous access              |
 | `tests/smoke/navigation.spec.ts`             | home page, opening an application of a space, sign out |
 | `tests/smoke/search.spec.ts`                 | search of a publication of the dataset                 |
+| `tests/smoke/password.spec.ts`               | change of the password from the profile, reset of a forgotten password with the links received by email |
 | `tests/apps/kmelia/publication.spec.ts`      | publication with an attachment consulted by a reader, draft not visible by the readers, search of a new publication, notification of a user by email |
 | `tests/apps/kmelia/publication-api.spec.ts`  | publication web service of Kmelia: creation of a publication by a writer (its creator is the writer whatever the given one) and not by a reader, update of the header of a publication by its author, by a writer with and without co-writing, and not by a reader |
 | `tests/apps/kmelia/attachments.spec.ts`      | files attached to a publication: addition, consultation by a reader, modification, reservation and release (keeping or abandoning the modifications), reordering, deletion |

@@ -27,6 +27,12 @@ export class Mailpit {
     return (await response.json()).messages as MailSummary[];
   }
 
+  /** Deletes the emails matching the given Mailpit query. */
+  async delete(query: string): Promise<void> {
+    const response = await this.request.delete('/api/v1/search', { params: { query } });
+    expect(response.ok()).toBeTruthy();
+  }
+
   /**
    * Waits for at least one email matching the given query to be received, and returns the
    * matching ones. Silverpeas sends the notifications asynchronously.
