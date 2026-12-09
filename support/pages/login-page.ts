@@ -40,7 +40,8 @@ export class LoginPage {
 
   /**
    * Asks for the reset of the password of the given user: Silverpeas sends them an email with a
-   * link to reset it, and then displays again the login page.
+   * link to reset it, and then displays a page informing such an email has been sent
+   * (defaultReInitPassword.jsp).
    */
   async askForPasswordReset(user: Pick<TestUser, 'login' | 'domainId'>): Promise<void> {
     await this.login.fill(user.login);
@@ -48,6 +49,6 @@ export class LoginPage {
       await this.domain.selectOption(user.domainId);
     }
     await this.resetPasswordLink.click();
-    await expect(this.login).toBeVisible();
+    await expect(this.page.getByText('Réinitialisation de votre mot de passe')).toBeVisible();
   }
 }
