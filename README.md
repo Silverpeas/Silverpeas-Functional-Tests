@@ -187,8 +187,9 @@ in a container (`mcr.microsoft.com/playwright`, in the version of `@playwright/t
 the Docker network of the environment, and then removes the environment. Only Docker is required:
 neither Node.js nor the browsers are needed on the host. The Silverpeas artifacts of the version
 are taken from the Maven repository given by `MAVEN_REPOSITORY` (by default `~/.m2/repository`),
-then from Nexus. The JUnit report and the logs of Silverpeas are written in `reports/`, the HTML
-report in `playwright-report/`.
+then from Nexus. A summary of the run (`reports/functional-tests-report.md`: the passed and the
+failed tests, with for each failed one its errors and the obtained values against the expected ones)
+and the logs of Silverpeas are written in `reports/`, the HTML report in `playwright-report/`. Only the summary is kept with the Jenkins job.
 
 On Jenkins, the script is run in the build container (image `silverpeas/silverbuild`, which
 provides the Docker client) with the Docker daemon of the host, whose socket is mounted into the

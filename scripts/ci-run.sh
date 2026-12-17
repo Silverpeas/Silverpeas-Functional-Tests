@@ -14,7 +14,8 @@
 #   COMPOSE_PROJECT_NAME  the name of the environment (default silverpeas-ft-ci)
 #   SILVERPEAS_IMAGE      the base image of Silverpeas (default the one in docker/.env)
 #
-# The reports are written in the reports directory: JUnit report, logs of Silverpeas. The HTML
+# The reports are written in the reports directory: summary of the run in Markdown
+# (functional-tests-report.md, with the errors of the failed tests), logs of Silverpeas. The HTML
 # report of Playwright is in playwright-report and the traces of the failed tests in test-results.
 # The exit status is the one of Playwright: 0 if all the tests passed.
 #
@@ -65,6 +66,7 @@ docker run --rm --init --ipc=host \
   --network "${COMPOSE_PROJECT_NAME}_default" \
   --user "$(id -u):$(id -g)" \
   -e HOME=/tmp -e CI=true \
+  -e SILVERPEAS_VERSION="${SILVERPEAS_VERSION}" \
   -e SILVERPEAS_URL=http://silverpeas:8000 \
   -e MAILPIT_URL=http://mailpit:8025 \
   -v "${PROJECT_DIR}:/work" -w /work \

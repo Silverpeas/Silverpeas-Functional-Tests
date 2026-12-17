@@ -17,9 +17,14 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 3,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  // on the continuous integration, a JUnit report is also produced for the CI server
+  // on the continuous integration, a summary of the run in Markdown (passed and failed tests, with
+  // the errors of the failed ones) is also produced for the CI server
   reporter: process.env.CI
-    ? [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'reports/junit.xml' }]]
+    ? [
+        ['list'],
+        ['html', { open: 'never' }],
+        ['./support/summary-reporter.ts', { outputFile: 'reports/functional-tests-report.md' }],
+      ]
     : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL,
