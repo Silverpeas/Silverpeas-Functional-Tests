@@ -72,6 +72,12 @@ export class AttachmentPane {
    * as soon as the file is dropped.
    */
   async moveAbove(moved: AttachedFile, target: AttachedFile): Promise<void> {
+    // unlike a click on a locator, the raw mouse events don't wait for the target to be reachable:
+    // the overlay of a modal dialog or of the progress message, which can be in the main frame, over
+    // the frame of the pane, would catch them until it is closed
+    for (const root of [this.page, this.scope]) {
+      await expect(root.locator('.ui-widget-overlay').filter({ visible: true })).toHaveCount(0);
+    }
     // a contextual menu still displayed would catch the mouse events
     await this.page.mouse.move(0, 0);
     await expect(this.scope.locator('div.yuimenu').filter({ visible: true })).toHaveCount(0);
