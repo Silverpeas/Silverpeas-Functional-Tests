@@ -129,11 +129,14 @@ export class AttachedFile {
 
   /** Performs the operation with the given label from the contextual menu of the file. */
   async perform(operation: string): Promise<void> {
-    const oldId = await this.oldId();
-    await this.pane.scope.locator(`#edit_${oldId}`).click();
+    const arrow = this.pane.scope.locator(`#edit_${await this.oldId()}`);
     const item = (await this.menu()).locator('a.yuimenuitemlabel', { hasText: new RegExp(`^${operation}$`) });
-    await expect(item).toBeVisible();
-    await item.click();
+    // the menu fades out when it is closed: opened again just after a previous operation, it can be
+    // hidden by the end of this closing before the click on the item. It is then opened again.
+    await expect(async () => {
+      await arrow.click({ timeout: 2_000 });
+      await item.click({ timeout: 2_000 });
+    }).toPass({ timeout: 20_000 });
   }
 
   /** Reserves the file for its modification: it is then locked for the other users. */

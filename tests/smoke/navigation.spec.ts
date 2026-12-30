@@ -16,7 +16,8 @@ test.describe('Navigation in the portal', { tag: '@smoke' }, () => {
     await portal.openSpace('Espace Collaboratif');
     await portal.openApplication('Documentation');
     await expect(portal.content.locator('#bc_kmelia1')).toHaveText('Documentation');
-    await expect(portal.content.getByRole('link', { name: /^Documentation \(\d+\)$/ })).toBeVisible();
+    // the root folder in the tree view of the folders
+    await expect(portal.content.getByRole('treeitem', { name: /^Documentation \(\d+\)$/ })).toBeVisible();
   });
 
   test('a user signs out', async ({ page }) => {
